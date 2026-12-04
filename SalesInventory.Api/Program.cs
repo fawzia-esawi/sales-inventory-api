@@ -1,6 +1,10 @@
 using FluentValidation;
 using SalesInventory.Api.Database;
 using Serilog;
+using Microsoft.AspNetCore.Mvc;
+using SalesInventory.Api.Behaviors;
+using SalesInventory.Api.Common;
+using SalesInventory.Api.Middlewares;
 
 DotNetEnv.Env.Load();
 
@@ -19,14 +23,40 @@ try
 
     builder.Services.AddSingleton<IDbConnectionFactory>(new DbConnectionFactory(connectionString));
 
-    builder.Services.AddControllers();
+    builder.Services.AddControllers()
+        .ConfigureApiBehaviorOptions(options =>
+        {
+            options.InvalidModelStateResponseFactory = context =>
+            {
+                var errors = context.ModelState
+                    .Where(e => e.Value?.Errors.Count > 0)
+                    .SelectMany(e => e.Value!.Errors.Select(x =>
+                        string.IsNullOrWhiteSpace(x.ErrorMessage)
+                            ? $"Invalid value for '{e.Key}'."
+                            : x.ErrorMessage))
+                    .ToList();
+
+                return new BadRequestObjectResult(new ErrorResponse
+                {
+                    Message = "Validation failed.",
+                    Errors = errors
+                });
+            };
+        });
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen();
 
-    builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
+    builder.Services.AddMediatR(cfg =>
+    {
+        cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
+        cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+    });
     builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+    builder.Services.AddSingleton<MigrationRunner>();
 
     var app = builder.Build();
+
+    await app.Services.GetRequiredService<MigrationRunner>().RunAsync();
 
     using (var scope = app.Services.CreateScope())
     {
@@ -42,6 +72,7 @@ try
     }
 
     app.UseSerilogRequestLogging();
+    app.UseMiddleware<ExceptionHandlingMiddleware>();
     app.UseAuthorization();
     app.MapControllers();
 
