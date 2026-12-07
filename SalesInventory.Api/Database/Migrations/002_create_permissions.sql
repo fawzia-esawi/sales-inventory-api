@@ -1,8 +1,9 @@
-CREATE TABLE PermissionGroups (
+CREATE TABLE Permissions (
     Id           BIGINT        NOT NULL AUTO_INCREMENT,
-    Name         VARCHAR(100)  NOT NULL,
+    Code         VARCHAR(100)  NOT NULL,
+    Name         VARCHAR(150)  NOT NULL,
     Description  VARCHAR(255)  NULL,
 
     PRIMARY KEY (Id),
-    CONSTRAINT UQ_PermissionGroups_Name UNIQUE (Name)
+    CONSTRAINT UQ_Permissions_Code UNIQUE (Code)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
