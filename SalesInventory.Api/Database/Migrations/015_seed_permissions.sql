@@ -15,4 +15,5 @@ INSERT INTO Permissions (Id, Code, Name, Description) VALUES
     (30, 'USER_VIEW',             'View Users',            'View the list of employees'),
     (31, 'USER_MANAGE',           'Manage Users',          'Add and edit employees and activate or deactivate their accounts'),
     (32, 'PERMISSION_MANAGE',     'Manage Permissions',    'Manage permissions and groups and grant them to users'),
-    (33, 'ACTIVITY_LOG_VIEW',     'View Activity Log',     'View the activity log');
+     (33, 'ACTIVITY_LOG_VIEW',     'View Activity Log',     'View the activity log'),
+    (34, 'DISCOUNT_MANAGE',       'Manage Discount Rules', 'Manage discount rules');
