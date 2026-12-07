@@ -1,0 +1,18 @@
+INSERT INTO Permissions (Id, Code, Name, Description) VALUES
+    (1,  'CASHIER_ACCESS',        'Cashier Access',        'Access the cashier screen'),
+    (2,  'INVOICE_CREATE',        'Create Invoice',        'Issue invoices'),
+    (3,  'INVOICE_VIEW_OWN',      'View Own Invoices',     'View invoices issued by the user'),
+    (4,  'INVOICE_VIEW_ALL',      'View All Invoices',     'View invoices of all employees'),
+    (6,  'SHIFT_MANAGE_OWN',      'Manage Own Shift',      'Open and close own shift'),
+    (7,  'SHIFT_VIEW_ALL',        'View All Shifts',       'View shift records of all employees (admin)'),
+    (10, 'INVENTORY_ACCESS',      'Inventory Access',      'Access the inventory screen'),
+    (11, 'PRODUCT_CREATE',        'Create Product',        'Add products'),
+    (12, 'PRODUCT_EDIT',          'Edit Product',          'Edit product data (price, name, threshold)'),
+    (13, 'PRODUCT_TOGGLE_ACTIVE', 'Toggle Product Active', 'Activate or deactivate a product for sale'),
+    (14, 'STOCK_ADJUST',          'Adjust Stock',          'Adjust stock quantities'),
+    (15, 'LOW_STOCK_ALERT_VIEW',  'View Low Stock Alerts', 'View low stock alerts'),
+    (16, 'CATEGORY_MANAGE',       'Manage Categories',     'Manage product categories'),
+    (30, 'USER_VIEW',             'View Users',            'View the list of employees'),
+    (31, 'USER_MANAGE',           'Manage Users',          'Add and edit employees and activate or deactivate their accounts'),
+    (32, 'PERMISSION_MANAGE',     'Manage Permissions',    'Manage permissions and groups and grant them to users'),
+    (33, 'ACTIVITY_LOG_VIEW',     'View Activity Log',     'View the activity log');
