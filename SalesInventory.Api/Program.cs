@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using SalesInventory.Api.Configurations;
 using SalesInventory.Api.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using SalesInventory.Api.Authorization;
 
 DotNetEnv.Env.Load();
 
@@ -96,6 +98,8 @@ try
         });
 
     builder.Services.AddAuthorization();
+    builder.Services.AddSingleton<IAuthorizationPolicyProvider, PermissionPolicyProvider>();
+    builder.Services.AddScoped<IAuthorizationHandler, PermissionAuthorizationHandler>();
 
     var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
                          ?? Array.Empty<string>();
