@@ -53,10 +53,12 @@ try
     });
     builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
     builder.Services.AddSingleton<MigrationRunner>();
+    builder.Services.AddSingleton<AdminSeeder>();
 
     var app = builder.Build();
 
     await app.Services.GetRequiredService<MigrationRunner>().RunAsync();
+    await app.Services.GetRequiredService<AdminSeeder>().SeedAsync();
 
     using (var scope = app.Services.CreateScope())
     {
