@@ -19,11 +19,14 @@ public class ProductsController : ControllerBase
 
     [HttpGet]
     [HasPermission(PermissionCodes.CashierAccess, PermissionCodes.InventoryAccess)]
-    public async Task<ActionResult<IReadOnlyList<ProductResult>>> GetByCategory(
-        [FromQuery] long categoryId,
+    public async Task<ActionResult<IReadOnlyList<ProductResult>>> Get(
+        [FromQuery] long? categoryId,
+        [FromQuery] string? search,
+        [FromQuery] bool includeInactive,
         CancellationToken cancellationToken)
     {
-        var result = await _mediator.Send(new GetProductsByCategoryQuery(categoryId), cancellationToken);
+        var result = await _mediator.Send(
+            new GetProductsQuery(categoryId, search, includeInactive), cancellationToken);
         return Ok(result);
     }
 
