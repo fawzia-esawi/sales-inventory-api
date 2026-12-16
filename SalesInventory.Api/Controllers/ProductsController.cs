@@ -66,4 +66,17 @@ public class ProductsController : ControllerBase
         var result = await _mediator.Send(command, cancellationToken);
         return Ok(result);
     }
+
+    [HttpPatch("{id}/status")]
+    [HasPermission(PermissionCodes.ProductToggleActive)]
+    public async Task<ActionResult<ProductResult>> UpdateStatus(
+        long id,
+        [FromBody] UpdateProductStatusRequest request,
+        CancellationToken cancellationToken)
+    {
+        var command = new UpdateProductStatusCommand(id, request.IsActive, User.GetUserId());
+
+        var result = await _mediator.Send(command, cancellationToken);
+        return Ok(result);
+    }
 }
