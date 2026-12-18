@@ -30,6 +30,17 @@ public class ProductsController : ControllerBase
         return Ok(result);
     }
 
+    [HttpGet("{id}/availability")]
+    [HasPermission(PermissionCodes.CashierAccess)]
+    public async Task<ActionResult<ProductAvailabilityResult>> CheckAvailability(
+        long id,
+        [FromQuery] int quantity = 1,
+        CancellationToken cancellationToken = default)
+    {
+        var result = await _mediator.Send(new CheckProductAvailabilityQuery(id, quantity), cancellationToken);
+        return Ok(result);
+    }
+
     [HttpPost]
     [HasPermission(PermissionCodes.ProductCreate)]
     public async Task<ActionResult<ProductResult>> Create(
