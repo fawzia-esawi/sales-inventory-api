@@ -59,6 +59,19 @@ public class ProductsController : ControllerBase
         return StatusCode(StatusCodes.Status201Created, result);
     }
 
+    [HttpPost("{id}/stock")]
+    [HasPermission(PermissionCodes.StockAdjust)]
+    public async Task<ActionResult<StockIncreaseResult>> IncreaseStock(
+        long id,
+        [FromBody] IncreaseStockRequest request,
+        CancellationToken cancellationToken)
+    {
+        var command = new IncreaseStockCommand(id, request.Quantity, User.GetUserId());
+
+        var result = await _mediator.Send(command, cancellationToken);
+        return StatusCode(StatusCodes.Status201Created, result);
+    }
+
     [HttpPut("{id}")]
     [HasPermission(PermissionCodes.ProductEdit)]
     public async Task<ActionResult<ProductResult>> Update(
